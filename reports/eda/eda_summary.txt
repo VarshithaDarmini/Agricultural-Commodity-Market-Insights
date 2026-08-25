@@ -1,0 +1,12 @@
+AGRICULTURAL COMMODITY MARKET INSIGHTS SYSTEM
+EXPLORATORY DATA ANALYSIS SUMMARY
+
+Total records: 9,487
+States: 23
+Districts: 252
+Markets: 688
+Commodities: 174
+Varieties: 262
+Grades: 12
+
+Date range: 2026-08-23 to 2026-08-23
