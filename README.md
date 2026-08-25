@@ -1,68 +1,18 @@
 # Agricultural Commodity Market Intelligence
 
-## Project Overview
+An end-to-end data analytics project that analyzes agricultural commodity market prices across commodities, states, and markets to identify pricing patterns, price volatility, market differences, and actionable business insights.
 
-Agricultural commodity prices vary significantly across commodities, markets, states, and time periods. Understanding these variations can help identify high-value commodities, price volatility, market-level differences, and opportunities for better procurement and market planning.
+## 📌 Project Overview
 
-This project is an end-to-end data analytics solution developed to analyze agricultural commodity market prices and convert raw market data into meaningful business insights.
+Agricultural commodity prices can vary considerably across different commodities, states, and markets. This project transforms raw agricultural market data into meaningful insights that can support market comparison, commodity monitoring, and procurement-related decision-making.
 
 The project follows a complete analytics workflow:
 
-**Data Collection → Data Cleaning → Exploratory Data Analysis → SQL Analysis → Data Modeling & Measures → Power BI Dashboard → Business Insights & Recommendations**
+**Data Collection → Data Cleaning → Exploratory Data Analysis → SQL Analysis → Power BI → Business Insights**
 
-The analysis combines Python, SQL, and Power BI to demonstrate how raw agricultural market data can be transformed into an interactive decision-support solution.
+## 📊 Data Source
 
----
-
-# Data Source
-
-The dataset used in this project was obtained from **AGMARKNET (Agricultural Marketing Information Network)**, an Indian government agricultural market information platform.
-
-The data contains market-level information related to agricultural commodities, including market names, commodities, varieties, grades, arrival dates, minimum prices, maximum prices, and modal prices.
-
-AGMARKNET provides agricultural market information that can be used to understand commodity arrivals and prices across different agricultural markets in India.
-
----
-
-# Business Problem
-
-Agricultural market data contains a large number of records across different commodities, markets, states, and price levels. Looking at raw records alone makes it difficult to identify important pricing patterns.
-
-The objective of this project is to answer questions such as:
-
-- Which commodities have the highest market prices?
-- Which commodities show the highest price volatility?
-- Which states have higher average modal prices?
-- Which markets have higher average modal prices?
-- How large is the difference between minimum and maximum prices?
-- Which commodity categories contribute most to the market?
-- Which markets and commodities may require closer monitoring?
-- How can the analysis support procurement and market decisions?
-
----
-
-# Project Objectives
-
-The main objectives of the project are:
-
-- Clean and prepare agricultural market price data.
-- Perform exploratory data analysis using Python.
-- Store and analyze the data using SQL.
-- Perform data-quality validation.
-- Calculate important price-related metrics.
-- Analyze commodity, state, and market-level price differences.
-- Measure price volatility and price ranges.
-- Analyze commodity-category contribution.
-- Build an interactive Power BI dashboard.
-- Convert analytical findings into business insights and recommendations.
-
----
-
-# End-to-End Project Workflow
-
-## 1. Data Collection
-
-The agricultural market price dataset was collected from AGMARKNET.
+The dataset was obtained from **AGMARKNET (Agricultural Marketing Information Network)**, an Indian government agricultural market information platform.
 
 The dataset contains information such as:
 
@@ -78,336 +28,178 @@ The dataset contains information such as:
 - District
 - Commodity Category
 
-The raw dataset was retained separately before performing transformations and analysis.
+## 🎯 Objectives
 
----
+- Clean and prepare agricultural market data.
+- Perform exploratory data analysis.
+- Analyze commodity, state, and market-level prices.
+- Identify high-priced and highly volatile commodities.
+- Analyze minimum, maximum, and modal prices.
+- Compare price differences across markets and states.
+- Analyze commodity-category contribution.
+- Build an interactive Power BI dashboard.
+- Generate business insights and recommendations.
 
-# 2. Data Cleaning & Preparation — Python
+## 🔄 End-to-End Workflow
 
-Python was used as the first stage of data preparation.
+### 1. Data Cleaning — Python
 
-The data-cleaning process included:
+Python was used to inspect, clean, validate, and prepare the raw dataset.
 
-- Inspecting the dataset structure
-- Checking data types
-- Handling missing values
-- Removing or identifying duplicate records
-- Standardizing column names
-- Converting date fields into appropriate date formats
-- Validating numerical price fields
-- Checking for invalid or inconsistent values
-- Creating cleaned and processed data for further analysis
+Key activities included:
 
-The main Python libraries used were:
+- Data type validation
+- Missing-value analysis
+- Duplicate checks
+- Column standardization
+- Date conversion
+- Numerical data validation
+- Data consistency checks
 
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+**Libraries:** Pandas, NumPy, Matplotlib, Seaborn
 
-This stage ensured that the dataset was suitable for SQL analysis and dashboard development.
+### 2. Exploratory Data Analysis
 
----
-
-# 3. Exploratory Data Analysis — Python
-
-After cleaning the data, exploratory data analysis was performed to understand the underlying patterns.
-
-The analysis focused on:
+EDA was performed to understand:
 
 - Commodity price distributions
 - Minimum, maximum, and modal prices
-- Commodity-level price differences
-- State-level price variations
-- Market-level price variations
+- State-wise price variations
+- Market-wise price variations
 - Price ranges
 - Price volatility
 - Commodity-category distribution
 
-EDA helped identify important patterns before building the final analytical model and dashboard.
+### 3. SQL Analysis
 
----
+SQL was used for database development, data-quality validation, and analytical queries.
 
-# 4. SQL Database Development
+The analysis included:
 
-SQL was used to create a structured database and perform analytical queries.
+- Database and table creation
+- Data loading
+- Missing and duplicate checks
+- Price validation
+- Average price analysis
+- Commodity and state rankings
+- Market comparisons
+- Price-spread analysis
+- Advanced analytical queries
 
-The SQL workflow included:
+### 4. Power BI Dashboard
 
-### Database Creation
+Power BI was used to build an interactive three-page dashboard with DAX measures, KPI cards, analytical charts, filters, and decision-support insights.
 
-A database was created to store the agricultural market price data.
+## 📈 Dashboard Pages
 
-### Table Creation
+### Page 1 — Agricultural Commodity Market Intelligence
 
-A structured table was created with fields such as:
+Provides an overall view of the agricultural market using:
 
-- Market
-- Commodity
-- Variety
-- Grade
-- Arrival_Date
-- Min_Price
-- Max_Price
-- Modal_Price
-
-### Data Loading
-
-The cleaned dataset was loaded into the SQL table.
-
-### Data Quality Analysis
-
-SQL queries were used to check:
-
-- Total number of records
-- Missing values
-- Duplicate records
-- Invalid price values
-- Price consistency
-- Data completeness
-
----
-
-# 5. SQL Business Analysis
-
-SQL was then used to answer business questions from the dataset.
-
-Examples of analysis include:
-
-- Average modal price by commodity
-- Highest-priced commodities
-- Lowest-priced commodities
-- Average prices by state
-- Average prices by market
-- Maximum and minimum price comparisons
-- Price spread analysis
-- Commodity ranking
-- Market ranking
-- Category-level analysis
-
-Advanced SQL queries were also used to derive analytical insights from the data.
-
----
-
-# 6. Analytical Measures & Derived Metrics
-
-Additional analytical measures were created to make the data more useful for dashboard analysis.
-
-Important metrics include:
-
-### Average Modal Price
-
-Used to understand the typical market price of a commodity.
-
-### Price Range
-
-Calculated using the difference between maximum and minimum prices.
-
-**Price Range = Maximum Price − Minimum Price**
-
-### Modal Price Spread
-
-Used to understand the difference between modal price levels across the available price information.
-
-### Price Volatility
-
-Used to identify commodities showing greater variation in their market prices.
-
-### Commodity Rank
-
-Used to rank commodities based on relevant price measures.
-
-### State Rank
-
-Used to compare states based on average price performance.
-
-### Category Share %
-
-Used to understand the contribution of different commodity categories.
-
----
-
-# 7. Power BI Dashboard Development
-
-Power BI was used to transform the analytical results into an interactive dashboard.
-
-The dashboard contains **three pages**, with each page serving a different analytical purpose.
-
----
-
-# Page 1 — Agricultural Commodity Market Intelligence
-
-The first page provides an overall view of the agricultural commodity market.
-
-It includes:
-
-- Maximum Modal Price
-- Average Modal Price
-- Total Records
-- Average Modal Price by State
-- Average Modal Price by Commodity Category
-- Commodity-level price analysis
-- Price range analysis
-- Market-level price analysis
+- Key performance indicators
+- State-wise price analysis
+- Commodity analysis
+- Category analysis
+- Market-level comparisons
 - Interactive State, Year, and Commodity filters
 
-This page allows users to quickly understand the overall market and dynamically explore the data.
+### Page 2 — Commodity & Price Analysis
 
----
+Provides detailed pricing analysis through:
 
-# Page 2 — Commodity & Price Analysis
+- Average modal price by commodity
+- Average maximum and minimum prices
+- State-wise average modal prices
+- Price volatility
+- Commodity-category analysis
+- Modal price spread
 
-The second page focuses on detailed price analysis.
+### Page 3 — Market Insights & Decision Support
 
-It includes:
+Focuses on converting analysis into actionable insights.
 
-### Average Modal Price by Commodity
+Key highlights include:
 
-Used to compare the typical modal prices of major commodities.
+- Highest-priced commodity
+- Most volatile commodity
+- Highest-priced state
+- Top markets by average modal price
+- Commodity-category share
+- Market insights and recommendations
 
-### Average Maximum & Minimum Price
-
-Shows the difference between maximum and minimum market prices across commodities.
-
-### Average Modal Price by State
-
-Used to identify states with relatively higher average modal prices.
-
-### Price Volatility by Commodity
-
-Highlights commodities with greater price variation.
-
-### Average Modal Price by Commodity Category
-
-Compares average prices across major commodity categories.
-
-### Modal Price Spread by Commodity
-
-Helps identify commodities with larger price differences.
-
-This page provides a deeper understanding of commodity and pricing behavior.
-
----
-
-# Page 3 — Market Insights & Decision Support
-
-The third page converts the analytical results into concise business insights.
-
-The dashboard highlights:
+## 💡 Key Insights
 
 - **Highest-priced commodity:** Mentha Oil
 - **Most volatile commodity:** Jasmine
 - **Highest-priced state:** NCT of Delhi
 - **Top market by average modal price:** Jalaun APMC
-- **Commodity-category share**
-- **Top 10 markets by average modal price**
 
-The page also contains a **Key Market Insights & Recommendations** section.
+The analysis also demonstrates significant variation in prices and price spreads across commodities, states, and markets.
 
-### Key Insights
+## 📐 Key Analytical Measures
 
-- Mentha Oil has the highest observed price among the analyzed commodities.
-- Jasmine shows the highest price volatility in the analysis.
-- NCT of Delhi records the highest average modal price among the analyzed states.
-- Jalaun APMC records the highest average modal price among the displayed top markets.
-- Commodity categories contribute differently to the overall market.
+The Power BI model includes measures such as:
 
-### Recommendations
+- Average Modal Price
+- Average Maximum Price
+- Average Minimum Price
+- Price Volatility
+- Modal Price Spread
+- Price Range
+- Commodity Rank
+- State Rank
+- Category Share %
 
-- Monitor highly volatile commodities closely to understand market risk.
-- Compare market-level prices before procurement decisions.
-- Use state-wise and commodity-wise comparisons to identify high-value opportunities.
-- Track category-level market share for market planning and analysis.
+These measures enable dynamic analysis and interactive filtering within the dashboard.
 
----
+## 💼 Business Value
 
-# Key Findings
-
-The analysis revealed significant differences in agricultural commodity prices across commodities, states, and markets.
-
-Some of the major findings include:
-
-- **Mentha Oil** emerged as the highest-priced commodity in the analysis.
-- **Jasmine** showed the highest price volatility.
-- **NCT of Delhi** recorded the highest average modal price among the analyzed states.
-- **Jalaun APMC** recorded the highest average modal price among the top markets displayed in the dashboard.
-- Commodity categories show different levels of contribution to the overall market.
-- Price ranges and modal price spreads vary considerably across commodities.
-
-These findings demonstrate the importance of analyzing agricultural prices at multiple levels rather than relying only on overall averages.
-
----
-
-# Business Value
-
-The project demonstrates how agricultural market data can be converted into actionable information.
-
-The dashboard can support:
+The project can support:
 
 - Market price comparison
-- Procurement planning
 - Commodity monitoring
+- Procurement planning
 - Identification of high-value commodities
 - Identification of volatile commodities
 - State-level market comparison
-- Market-level performance analysis
-- Category-level market analysis
+- Market-level evaluation
+- Category-level analysis
 
-The solution is designed as a **decision-support dashboard**, rather than simply a collection of charts.
+The dashboard focuses on transforming raw data into **decision-support insights rather than simply displaying charts**.
 
----
-
-# Tools & Technologies
+## 🛠️ Tools & Technologies
 
 | Technology | Purpose |
 |---|---|
-| Python | Data cleaning and exploratory analysis |
-| Pandas | Data manipulation |
-| NumPy | Numerical analysis |
-| Matplotlib | Data visualization |
-| Seaborn | Exploratory visualization |
-| SQL | Database creation and analytical queries |
-| Power BI | Interactive dashboard and visualization |
-| Excel | Supporting data preparation |
-| Git & GitHub | Version control and project documentation |
+| Python | Data Cleaning & EDA |
+| Pandas | Data Manipulation |
+| NumPy | Numerical Analysis |
+| Matplotlib | Visualization |
+| Seaborn | Exploratory Visualization |
+| SQL | Database & Analytical Queries |
+| Power BI | Dashboard & Data Visualization |
+| Excel | Supporting Data Preparation |
+| Git & GitHub | Version Control |
 
----
+## 🚀 Skills Demonstrated
 
-# Skills Demonstrated
-
-- Data Cleaning
-- Data Preprocessing
+- Data Cleaning & Preprocessing
 - Exploratory Data Analysis
 - Python
-- Pandas
-- NumPy
 - SQL
-- Database Management
 - Data Quality Validation
-- Business Analysis
-- Data Visualization
+- Analytical Querying
+- DAX
 - Power BI
 - Dashboard Development
-- KPI Development
+- Data Visualization
+- Business Analysis
 - Data Interpretation
-- Business Insight Generation
+- Insight Generation
 - Decision Support
-- Git & GitHub
 
----
+## 📌 Project Outcome
 
-# Project Outcome
+This project demonstrates a complete data analytics lifecycle, from raw agricultural market data to an interactive business intelligence solution.
 
-This project demonstrates a complete data analytics lifecycle, starting from raw agricultural market data and ending with an interactive business intelligence solution.
-
-The combination of **Python, SQL, and Power BI** demonstrates the ability to:
-
-1. Prepare and validate raw data.
-2. Explore and understand the dataset.
-3. Build structured analytical queries.
-4. Create meaningful analytical metrics.
-5. Design interactive dashboards.
-6. Interpret data from a business perspective.
-7. Communicate insights and recommendations clearly.
-
-The final solution transforms agricultural market price data into a practical **Market Intelligence and Decision Support Dashboard**.
+It combines **Python, SQL, and Power BI** to transform agricultural market data into a practical **Market Intelligence and Decision Support Dashboard**.
